@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Trading Journal</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- LOGIN -->
+
+    <div id="loginSection" class="login-box">
+
+        <h1>Trading Journal Login</h1>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter Password"
+        >
+
+        <button onclick="login()">
+
+            Login
+
+        </button>
+
+    </div>
+
+    <!-- APP -->
+
+    <div id="app" style="display:none;">
+
+        <div class="top-bar">
+
+            <h1>Trading Journal</h1>
+
+            <button onclick="toggleDarkMode()">
+
+                Dark Mode
+
+            </button>
+
+        </div>
+
+        <!-- FORM -->
+
+        <div class="form-container">
+
+            <input
+                type="text"
+                id="pair"
+                placeholder="Pair"
+            >
+
+            <input
+                type="text"
+                id="direction"
+                placeholder="Buy / Sell"
+            >
+
+            <input
+                type="number"
+                id="entry"
+                placeholder="Entry Price"
+                oninput="calculateRR()"
+            >
+
+            <input
+                type="number"
+                id="stoploss"
+                placeholder="Stop Loss"
+                oninput="calculateRR()"
+            >
+
+            <input
+                type="number"
+                id="takeprofit"
+                placeholder="Take Profit"
+                oninput="calculateRR()"
+            >
+
+            <input
+                type="number"
+                id="exit"
+                placeholder="Exit Price"
+            >
+
+            <input
+                type="number"
+                id="profit"
+                placeholder="Profit / Loss"
+            >
+
+            <input
+                type="text"
+                id="strategy"
+                placeholder="Strategy"
+            >
+
+            <button onclick="saveTrade()">
+
+                Save Trade
+
+            </button>
+
+        </div>
+
+        <!-- RR CALCULATOR -->
+
+        <div class="rr-box">
+
+            <h2>RR Calculator</h2>
+
+            <p id="riskValue">
+                Risk: 0
+            </p>
+
+            <p id="rewardValue">
+                Reward: 0
+            </p>
+
+            <p id="rrValue">
+                RR Ratio: 0
+            </p>
+
+        </div>
+
+        <!-- ANALYTICS -->
+
+        <div class="analytics">
+
+            <h2>Analytics</h2>
+
+            <p id="wins">Wins: 0</p>
+
+            <p id="losses">Losses: 0</p>
+
+            <p id="winrate">Win Rate: 0%</p>
+
+        </div>
+
+        <!-- CHART -->
+
+        <div class="chart-container">
+
+            <h2>Equity Curve</h2>
+
+            <canvas id="equityChart"></canvas>
+
+        </div>
+
+        <!-- TRADES -->
+
+        <h2>Saved Trades</h2>
+
+        <div id="trades"></div>
+
+    </div>
+
+    <!-- CHART JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
